@@ -1,0 +1,156 @@
+ /* ===== GLOBAL RESET & DARK FUTURISTIC THEME ===== */
+    :root {
+      --cyan:    #00e5ff;
+      --pink:    #ff4081;
+      --gold:    #ffd54f;
+      --green:   #69f0ae;
+      --red:     #ff5252;
+      --bg:      #040d18;
+      --panel:   rgba(4, 13, 24, 0.85);
+      --hud-h:   52px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #02070f;
+      overflow: hidden;
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      color: #fff;
+    }
+    /* animated gradient background (no external video but immersive) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, #0a1a2f, #01050c);
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(transparent 0px, rgba(0,229,255,0.02) 1px, transparent 2px),
+        radial-gradient(circle at 70% 20%, rgba(0,229,255,0.08) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* layout */
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    /* HUD panel */
+    #hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 960px;
+      height: var(--hud-h);
+      padding: 0 24px;
+      background: var(--panel);
+      border: 1px solid rgba(0,229,255,.2);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.6);
+      z-index: 20;
+    }
+    .hud-group { display: flex; align-items: center; gap: 12px; }
+    .hud-center { flex-direction: column; gap: 6px; align-items: center; }
+    .hud-right { gap: 10px; }
+    .hud-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+    }
+    .hud-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: 0 0 12px var(--cyan);
+      min-width: 70px;
+    }
+    .hs-label { font-size: 9px; letter-spacing: 1px; }
+    .hs-val   { font-size: 16px; color: #7bc5ff; text-shadow: 0 0 6px #00e5ff80; }
+    #livesRow {
+      display: flex;
+      gap: 6px;
+      font-size: 20px;
+      line-height: 1;
+    }
+    #activePU {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 24px;
+    }
+    #combo {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 12px #ffb300;
+      letter-spacing: 1px;
+      transition: opacity 0.15s;
+      opacity: 0;
+    }
+    /* canvas */
+    #gameCanvas {
+      display: block;
+      position: relative;
+      z-index: 15;
+      border: 1px solid rgba(0,229,255,.25);
+      border-top: none;
+      border-bottom: none;
+      box-shadow: 0 0 30px rgba(0,229,255,0.1);
+      cursor: crosshair;
+      background: #030a12;
+    }
+    /* control bar */
+    #controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 960px;
+      height: 46px;
+      background: var(--panel);
+      border: 1px solid rgba(0,229,255,.2);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+    .ctrl-btn {
+      background: rgba(0,229,255,.08);
+      border: 1px solid rgba(0,229,255,.3);
+      color: #eee;
+      border-radius: 40px;
+      padding: 5px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Orbitron', monospace;
+      backdrop-filter: blur(4px);
+    }
+    .ctrl-btn:hover {
+      background: rgba(0,229,255,.3);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      transform: scale(1.02);
+    }
+    .ctrl-btn.muted { opacity: 0.5; background: rgba(255,255,255,0.05); border-color: #444; }
+    @media (max-width: 1000px) {
+      #hud, #controls, #gameCanvas { width: 98vw; }
+      #gameCanvas { height: auto; }
+    }
+  

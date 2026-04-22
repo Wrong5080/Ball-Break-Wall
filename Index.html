@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BREAK WALLS · Arcade Brick Breaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-group">
+    <span class="hud-label">SCORE</span>
+    <span class="hud-value" id="scoreVal">0</span>
+  </div>
+  <div class="hud-group hud-center">
+    <div id="livesRow"></div>
+    <div id="activePU"></div>
+    <div id="combo"></div>
+  </div>
+  <div class="hud-group hud-right">
+    <span class="hud-label">LEVEL</span>
+    <span class="hud-value" id="levelVal">1</span>
+    <span class="hud-label hs-label">BEST</span>
+    <span class="hud-value hs-val" id="hsVal">0</span>
+  </div>
+</div>
+
+<canvas id="gameCanvas" width="960" height="640"></canvas>
+
+<div id="controls">
+  <button class="ctrl-btn" id="muteMusicBtn">🎵 MUSIC</button>
+  <button class="ctrl-btn" id="muteSfxBtn">🔊 SFX</button>
+  <button class="ctrl-btn" id="pauseGameBtn">⏸ PAUSE</button>
+   <script src="script.js"></script>
+</div>
+</body>
+</html>
